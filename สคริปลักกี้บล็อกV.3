@@ -1,0 +1,112 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Lucky Block Hub (Auto Farm)",
+   LoadingTitle = "กำลังโหลดสคริปต์...",
+   LoadingSubtitle = "by Assistant",
+   ConfigurationSaving = {
+      Enabled = false,
+   },
+   Discord = {
+      Enabled = false,
+   },
+   KeySystem = false
+})
+
+local Tab = Window:CreateTab("Main", 4483362458)
+
+local Section = Tab:CreateSection("เสก Lucky Block (รันรัวๆ)")
+
+-- ตัวแปรสำหรับควบคุมการวนลูป
+local AutoYellow = false
+local AutoPink = false
+local AutoBlue = false
+local AutoRainbow = false
+local AutoGalaxy = false
+
+-- 1. ลักกี้บล็อกสีเหลือง
+Tab:CreateToggle({
+   Name = "ลักกี้บล็อกสีเหลือง (รัวๆ)",
+   CurrentValue = false,
+   Flag = "ToggleYellow",
+   Callback = function(Value)
+      AutoYellow = Value
+      task.spawn(function()
+         while AutoYellow do
+            game:GetService("ReplicatedStorage"):WaitForChild("SpawnLuckyBlock"):FireServer()
+            task.wait(0.1) -- ปรับเวลาหน่วงตรงนี้ได้ (วินาที)
+         end
+      end)
+   end,
+})
+
+-- 2. ลักกี้บล็อกสีชมพู
+Tab:CreateToggle({
+   Name = "ลักกี้บล็อกสีชมพู (รัวๆ)",
+   CurrentValue = false,
+   Flag = "TogglePink",
+   Callback = function(Value)
+      AutoPink = Value
+      task.spawn(function()
+         while AutoPink do
+            game:GetService("ReplicatedStorage"):WaitForChild("SpawnSuperBlock"):FireServer()
+            task.wait(0.1)
+         end
+      end)
+   end,
+})
+
+-- 3. ลักกี้บล็อกสีฟ้า
+Tab:CreateToggle({
+   Name = "ลักกี้บล็อกสีฟ้า (รัวๆ)",
+   CurrentValue = false,
+   Flag = "ToggleBlue",
+   Callback = function(Value)
+      AutoBlue = Value
+      task.spawn(function()
+         while AutoBlue do
+            game:GetService("ReplicatedStorage"):WaitForChild("SpawnDiamondBlock"):FireServer()
+            task.wait(0.1)
+         end
+      end)
+   end,
+})
+
+-- 4. ลักกี้บล็อกสายรุ้ง
+Tab:CreateToggle({
+   Name = "ลักกี้บล็อกสายรุ้ง (รัวๆ)",
+   CurrentValue = false,
+   Flag = "ToggleRainbow",
+   Callback = function(Value)
+      AutoRainbow = Value
+      task.spawn(function()
+         while AutoRainbow do
+            game:GetService("ReplicatedStorage"):WaitForChild("SpawnRainbowBlock"):FireServer()
+            task.wait(0.1)
+         end
+      end)
+   end,
+})
+
+-- 5. ลักกี้บล็อกกาแล็กซี
+Tab:CreateToggle({
+   Name = "ลักกี้บล็อกกาแล็กซี (รัวๆ)",
+   CurrentValue = false,
+   Flag = "ToggleGalaxy",
+   Callback = function(Value)
+      AutoGalaxy = Value
+      task.spawn(function()
+         while AutoGalaxy do
+            game:GetService("ReplicatedStorage"):WaitForChild("SpawnGalaxyBlock"):FireServer()
+            task.wait(0.1)
+         end
+      end)
+   end,
+})
+
+Rayfield:Notify({
+   Title = "สำเร็จ!",
+   Content = "อัปเดตระบบรันรัวเรียบร้อยแล้ว",
+   Duration = 5,
+   Image = 4483362458,
+})
